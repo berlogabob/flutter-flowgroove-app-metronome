@@ -1,0 +1,4 @@
+[
+ {"name": "Main screen to Song Library", "yaml": ".maestro/01_main_to_library.yaml", "passed": true, "duration_s": 25, "steps": 6, "errors": []},
+ {"name": "Overflow menu opens and dismisses", "yaml": ".maestro/02_overflow_menu.yaml", "passed": true, "duration_s": 12, "steps": 7, "errors": []}
+]

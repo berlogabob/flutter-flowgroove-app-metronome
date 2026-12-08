@@ -1,0 +1,460 @@
+{
+  "main": {
+    "elements": 58,
+    "scale": 1.0,
+    "small_tap_targets": [
+      {
+        "label": "Metronome",
+        "w": 127.0,
+        "h": 30.0,
+        "min_required": 44,
+        "assumed": true
+      },
+      {
+        "label": "Show menu",
+        "w": 38.0,
+        "h": 38.0,
+        "min_required": 44,
+        "assumed": true
+      },
+      {
+        "label": "Beat true, Mode: Normal",
+        "w": 20.0,
+        "h": 48.0,
+        "min_required": 44,
+        "assumed": true
+      },
+      {
+        "label": "15:00",
+        "w": 46.0,
+        "h": 20.0,
+        "min_required": 44,
+        "assumed": true
+      },
+      {
+        "label": "No signal",
+        "w": 19.0,
+        "h": 12.0,
+        "min_required": 44,
+        "assumed": true
+      },
+      {
+        "label": "SSID, 3 of 3 Wi-Fi bars",
+        "w": 17.0,
+        "h": 12.0,
+        "min_required": 44,
+        "assumed": true
+      },
+      {
+        "label": "Not charging",
+        "w": 27.0,
+        "h": 13.0,
+        "min_required": 44,
+        "assumed": true
+      }
+    ],
+    "oversized_groups": [
+      {
+        "label": "container@(0, 0)",
+        "items": 12,
+        "limit": 9
+      }
+    ],
+    "alignment_near_misses": [
+      {
+        "edges_px": [
+          37,
+          40
+        ],
+        "offset": 3
+      },
+      {
+        "edges_px": [
+          49,
+          51
+        ],
+        "offset": 2
+      },
+      {
+        "edges_px": [
+          315,
+          317
+        ],
+        "offset": 2
+      },
+      {
+        "edges_px": [
+          339,
+          342
+        ],
+        "offset": 3
+      }
+    ],
+    "low_contrast_estimates": [
+      {
+        "label": "Menu",
+        "contrast_estimate": 1.21,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Show menu",
+        "contrast_estimate": 1.29,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Remove beat",
+        "contrast_estimate": 1.48,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Add beat",
+        "contrast_estimate": 1.52,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Minimum beats reached",
+        "contrast_estimate": 1.24,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Add beat",
+        "contrast_estimate": 1.52,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Tempo control. Current tempo: 120 beats per minute. Drag up ",
+        "contrast_estimate": 1.91,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Rotary tempo dial. Tap to enter tempo manually.",
+        "contrast_estimate": 1.91,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Tap to enter tempo value",
+        "contrast_estimate": 3.39,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Decrease tempo by 10 BPM",
+        "contrast_estimate": 1.29,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Decrease tempo by 5 BPM",
+        "contrast_estimate": 1.27,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Decrease tempo by 1 BPM",
+        "contrast_estimate": 1.26,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Increase tempo by 1 BPM",
+        "contrast_estimate": 1.26,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Increase tempo by 5 BPM",
+        "contrast_estimate": 1.27,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Increase tempo by 10 BPM",
+        "contrast_estimate": 1.29,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Song Library. Tap to expand.\nSong Library",
+        "contrast_estimate": 3.47,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "No signal",
+        "contrast_estimate": 1.66,
+        "wcag_min": 4.5
+      }
+    ]
+  },
+  "overflow_menu": {
+    "elements": 26,
+    "scale": 1.0,
+    "small_tap_targets": [
+      {
+        "label": "15:02",
+        "w": 46.0,
+        "h": 20.0,
+        "min_required": 44,
+        "assumed": true
+      },
+      {
+        "label": "No signal",
+        "w": 19.0,
+        "h": 12.0,
+        "min_required": 44,
+        "assumed": true
+      },
+      {
+        "label": "SSID, 3 of 3 Wi-Fi bars",
+        "w": 17.0,
+        "h": 12.0,
+        "min_required": 44,
+        "assumed": true
+      },
+      {
+        "label": "Not charging",
+        "w": 27.0,
+        "h": 13.0,
+        "min_required": 44,
+        "assumed": true
+      }
+    ],
+    "oversized_groups": [],
+    "alignment_near_misses": [],
+    "low_contrast_estimates": [
+      {
+        "label": "Tone Settings",
+        "contrast_estimate": 1.94,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Save New Song",
+        "contrast_estimate": 1.01,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Update Song",
+        "contrast_estimate": 1.0,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "No signal",
+        "contrast_estimate": 1.66,
+        "wcag_min": 4.5
+      }
+    ]
+  },
+  "song_library": {
+    "elements": 62,
+    "scale": 1.0,
+    "small_tap_targets": [
+      {
+        "label": "Metronome",
+        "w": 127.0,
+        "h": 30.0,
+        "min_required": 44,
+        "assumed": true
+      },
+      {
+        "label": "Show menu",
+        "w": 38.0,
+        "h": 38.0,
+        "min_required": 44,
+        "assumed": true
+      },
+      {
+        "label": "Beat true, Mode: Normal",
+        "w": 20.0,
+        "h": 48.0,
+        "min_required": 44,
+        "assumed": true
+      },
+      {
+        "label": "Songs",
+        "w": 51.0,
+        "h": 23.0,
+        "min_required": 44,
+        "assumed": true
+      },
+      {
+        "label": "Show Setlists\nShow Setlists",
+        "w": 105.0,
+        "h": 30.0,
+        "min_required": 44,
+        "assumed": true
+      },
+      {
+        "label": "Close song library",
+        "w": 32.0,
+        "h": 32.0,
+        "min_required": 44,
+        "assumed": true
+      },
+      {
+        "label": "Library integration coming soon",
+        "w": 217.0,
+        "h": 20.0,
+        "min_required": 44,
+        "assumed": true
+      },
+      {
+        "label": "Song and setlist libraries will be available here",
+        "w": 273.0,
+        "h": 16.0,
+        "min_required": 44,
+        "assumed": true
+      },
+      {
+        "label": "15:04",
+        "w": 46.0,
+        "h": 20.0,
+        "min_required": 44,
+        "assumed": true
+      },
+      {
+        "label": "No signal",
+        "w": 19.0,
+        "h": 12.0,
+        "min_required": 44,
+        "assumed": true
+      },
+      {
+        "label": "SSID, 3 of 3 Wi-Fi bars",
+        "w": 17.0,
+        "h": 12.0,
+        "min_required": 44,
+        "assumed": true
+      },
+      {
+        "label": "Not charging",
+        "w": 27.0,
+        "h": 13.0,
+        "min_required": 44,
+        "assumed": true
+      }
+    ],
+    "oversized_groups": [
+      {
+        "label": "container@(0, 0)",
+        "items": 16,
+        "limit": 9
+      }
+    ],
+    "alignment_near_misses": [
+      {
+        "edges_px": [
+          37,
+          40
+        ],
+        "offset": 3
+      },
+      {
+        "edges_px": [
+          49,
+          51
+        ],
+        "offset": 2
+      },
+      {
+        "edges_px": [
+          92,
+          93
+        ],
+        "offset": 1
+      },
+      {
+        "edges_px": [
+          315,
+          317
+        ],
+        "offset": 2
+      },
+      {
+        "edges_px": [
+          339,
+          342
+        ],
+        "offset": 3
+      }
+    ],
+    "low_contrast_estimates": [
+      {
+        "label": "Menu",
+        "contrast_estimate": 1.21,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Show menu",
+        "contrast_estimate": 1.29,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Remove beat",
+        "contrast_estimate": 1.48,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Add beat",
+        "contrast_estimate": 1.52,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Minimum beats reached",
+        "contrast_estimate": 1.24,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Add beat",
+        "contrast_estimate": 1.52,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Decrease tempo by 10 BPM",
+        "contrast_estimate": 1.29,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Decrease tempo by 5 BPM",
+        "contrast_estimate": 1.32,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Decrease tempo by 1 BPM",
+        "contrast_estimate": 1.27,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Increase tempo by 1 BPM",
+        "contrast_estimate": 1.27,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Increase tempo by 5 BPM",
+        "contrast_estimate": 1.34,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Increase tempo by 10 BPM",
+        "contrast_estimate": 1.29,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Show Setlists\nShow Setlists",
+        "contrast_estimate": 2.56,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Close song library",
+        "contrast_estimate": 1.19,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Library integration coming soon",
+        "contrast_estimate": 2.01,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "Song and setlist libraries will be available here",
+        "contrast_estimate": 1.75,
+        "wcag_min": 4.5
+      },
+      {
+        "label": "No signal",
+        "contrast_estimate": 1.66,
+        "wcag_min": 4.5
+      }
+    ]
+  }
+}

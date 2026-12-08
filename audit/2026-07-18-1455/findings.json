@@ -1,0 +1,229 @@
+{
+ "app": "metronome_app",
+ "version": "2.0.0+1",
+ "platform": "ios-simulator",
+ "device": "iPhone 17 (iOS 26.2)",
+ "date": "2026-07-18",
+ "screens_audited": 3,
+ "flows": [
+  {
+   "name": "Main screen to Song Library",
+   "yaml": ".maestro/01_main_to_library.yaml",
+   "passed": true,
+   "duration_s": 25,
+   "steps": 6,
+   "errors": []
+  },
+  {
+   "name": "Overflow menu opens and dismisses",
+   "yaml": ".maestro/02_overflow_menu.yaml",
+   "passed": true,
+   "duration_s": 12,
+   "steps": 7,
+   "errors": []
+  }
+ ],
+ "raw_findings_by_dimension": {
+  "flows-states": 6,
+  "visual-design": 8,
+  "heuristics": 9,
+  "design-system": 4,
+  "ux-laws": 9
+ },
+ "findings": [
+  {
+   "id": "F-001",
+   "criterion": "DS-A11Y-1",
+   "also_violates": [
+    "H6",
+    "VD-TYPE-3",
+    "IXD-VIS"
+   ],
+   "screen": "overflow_menu",
+   "severity": 4,
+   "evidence": "Menu items 'Save New Song'/'Update Song' are invisible: dark-theme text #EDEDED on cream #FAEBE0 = 1.01:1 contrast. Root cause: popup uses Material's default light surface (F-002).",
+   "screenshot": "screens/overflow_menu.png",
+   "measurement": "glyph #EDEDED on bg #FAEBE0 = 1.01:1 / 1.00:1 (WCAG min 4.5:1)",
+   "recommendation": "Theme the popup dark (popupMenuTheme with surfaceOverlay #1E1E1E) and style disabled items with textDisabled #555555."
+  },
+  {
+   "id": "F-002",
+   "criterion": "DS-COL-1",
+   "also_violates": [
+    "VD-COL-3",
+    "IXD-CONS",
+    "H4"
+   ],
+   "screen": "overflow_menu",
+   "severity": 3,
+   "evidence": "The overflow popup renders as a cream #FAEBE0 light-Material surface \u2014 the only light surface in a dark-only design system; none of its colors exist in mono_pulse_theme.dart.",
+   "screenshot": "screens/overflow_menu.png",
+   "measurement": "menu bg sampled #FAEBE0; theme surfaces are #121212/#1A1A1A/#1E1E1E",
+   "recommendation": "Add popupMenuTheme/MenuThemeData to MonoPulseTheme so menus inherit dark tokens."
+  },
+  {
+   "id": "F-003",
+   "criterion": "DS-SPACE-1",
+   "also_violates": [
+    "VD-RESP-1",
+    "IXD-CONS",
+    "H8",
+    "ST-IDLE"
+   ],
+   "screen": "song_library",
+   "severity": 3,
+   "evidence": "With the Song Library sheet expanded the layout collapses: the tempo dial overlaps the beat card and the six tempo buttons, and stray tick labels (450/151/1/30) float over unrelated components \u2014 the mid-screen becomes unreadable.",
+   "screenshot": "screens/song_library.png",
+   "measurement": "dial semantic bounds shrink [0,308][402,418] vs [0,308][402,607] on main; painted dial overlaps tempo row [37,426][365,474]",
+   "recommendation": "Scale/anchor the dial in its remaining slot (LayoutBuilder/FittedBox) or collapse the tempo section when the sheet opens; hide tick labels unless dragging."
+  },
+  {
+   "id": "F-004",
+   "criterion": "H1",
+   "also_violates": [
+    "LAW-FITTS-1",
+    "VD-RESP-1"
+   ],
+   "screen": "main",
+   "severity": 3,
+   "evidence": "The 4th beat indicator is clipped to a half-circle (20pt wide vs 48pt siblings) behind the '+' button \u2014 the meter reads ambiguously and the clipped dot is a sub-44pt tap target on a core interaction.",
+   "screenshot": "screens/main.png",
+   "measurement": "small_tap_targets: 'Beat true, Mode: Normal' w=20 h=48; bounds [277,159][297,207] vs '+' [305,159][353,207]",
+   "recommendation": "Lay out beat dots in the space between -/+ (Expanded/Wrap with computed dot size) so all beats render fully at any count."
+  },
+  {
+   "id": "F-005",
+   "criterion": "NAV-3",
+   "also_violates": [
+    "H4",
+    "LAW-JAKOB-1"
+   ],
+   "screen": "main",
+   "severity": 3,
+   "evidence": "The root (only) screen shows a prominent 'Go back' chevron with no screen to go back to \u2014 a dead or unpredictable control in the position iOS reserves for popping a navigation stack.",
+   "screenshot": "screens/main.png",
+   "measurement": "hierarchy/main.json: 'Go back' [0,62][56,118] on root screen",
+   "recommendation": "Remove the back chevron from the root screen, or relabel it to state its real destination."
+  },
+  {
+   "id": "F-006",
+   "criterion": "ST-EMPTY",
+   "also_violates": [
+    "H8"
+   ],
+   "screen": "song_library",
+   "severity": 3,
+   "evidence": "The primary 'Song Library' CTA opens a pure placeholder ('Library integration coming soon') with zero functional actions \u2014 a top-level control that dead-ends erodes trust.",
+   "screenshot": "screens/song_library.png",
+   "measurement": "0 functional actions in the sheet besides closing it",
+   "recommendation": "Hide the entry point until the feature ships, or build a real empty state wired to Save New Song."
+  },
+  {
+   "id": "F-007",
+   "criterion": "FLOW-3",
+   "also_violates": [],
+   "screen": "main",
+   "severity": 3,
+   "evidence": "The app restores transient UI across launches: an open overflow menu persisted through relaunch, so cold start lands on an overlay instead of the idle screen. Both audit flows failed until forced with stopApp:true.",
+   "screenshot": "screens/main.png",
+   "measurement": "2 of 2 flows failed until launchApp stopApp:true",
+   "recommendation": "Exclude transient overlays from state restoration; on launch always land on the idle screen with saved tempo/beat settings only."
+  },
+  {
+   "id": "F-008",
+   "criterion": "H6",
+   "also_violates": [
+    "IXD-VIS",
+    "VD-TYPE-3"
+   ],
+   "screen": "main",
+   "severity": 3,
+   "evidence": "The six tempo-step buttons show only faint chevron glyphs (contrast 1.26-1.29); step sizes (\u00b11/\u00b15/\u00b110 BPM) exist only in accessibility labels, so sighted users must memorize the mapping by trial and error.",
+   "screenshot": "screens/main.png",
+   "measurement": "low_contrast_estimates 1.26-1.29 (non-text min 3:1)",
+   "recommendation": "Label the buttons -10/-5/-1/+1/+5/+10 at legible contrast."
+  },
+  {
+   "id": "F-009",
+   "criterion": "LAW-FITTS-1",
+   "also_violates": [
+    "H3",
+    "DS-A11Y-1"
+   ],
+   "screen": "song_library",
+   "severity": 2,
+   "evidence": "Undersized tap targets: 'Show menu' 38x38pt (main + library), 'Close song library' 32x32pt (also nearly invisible, contrast 1.19), 'Show Setlists' 105x30pt \u2014 all below the 44pt minimum; the close button is the sheet's only exit.",
+   "screenshot": "screens/song_library.png",
+   "measurement": "measurements.json small_tap_targets: 38x38, 32x32, 105x30 vs min 44",
+   "recommendation": "Constrain all three to >=44pt hit areas; add swipe-down-to-dismiss for the sheet."
+  },
+  {
+   "id": "F-010",
+   "criterion": "VD-TYPE-3",
+   "also_violates": [],
+   "screen": "main",
+   "severity": 2,
+   "evidence": "Beat add/remove controls use dim gray glyphs (1.24-1.52:1); enabled and disabled states are nearly indistinguishable.",
+   "screenshot": "screens/main.png",
+   "measurement": "'Add beat' 1.52:1, 'Remove beat' 1.48:1, 'Minimum beats reached' 1.24:1",
+   "recommendation": "Raise enabled icons to >=3:1 and keep disabled visibly dimmer."
+  },
+  {
+   "id": "F-011",
+   "criterion": "VD-TYPE-3",
+   "also_violates": [],
+   "screen": "song_library",
+   "severity": 2,
+   "evidence": "Empty-state copy is gray-on-gray: 'Library integration coming soon' 2.01:1, subtitle 1.75:1, 'Show Setlists' label 2.56:1 \u2014 informational text below WCAG minimums.",
+   "screenshot": "screens/song_library.png",
+   "measurement": "low_contrast_estimates: 2.01 / 1.75 / 2.56 vs 4.5:1",
+   "recommendation": "Use standard body text color for the primary line and >=4.5:1 gray for subtitle and chip."
+  },
+  {
+   "id": "F-012",
+   "criterion": "NAV-5",
+   "also_violates": [],
+   "screen": "overflow_menu",
+   "severity": 2,
+   "evidence": "2 of 3 menu items are disabled with no visible reason or path to enable them, advertising actions for a feature that does not exist yet.",
+   "screenshot": "screens/overflow_menu.png",
+   "measurement": "2 of 3 menu items disabled, no explanation",
+   "recommendation": "Hide song actions until the library ships, or tag them 'coming soon' with legible disabled styling."
+  },
+  {
+   "id": "F-013",
+   "criterion": "H4",
+   "also_violates": [
+    "FLOW-1"
+   ],
+   "screen": "main",
+   "severity": 1,
+   "evidence": "Accessibility labels are duplicated ('Song Library. Tap to expand.\\nSong Library'; 'Show Setlists\\nShow Setlists'): VoiceOver reads controls twice and UI tests need dotall-regex workarounds.",
+   "screenshot": "screens/main.png",
+   "measurement": "hierarchy labels contain embedded newline duplicates; 1 flow failure before regex workaround",
+   "recommendation": "Merge inner text into a single Semantics node so each control announces once."
+  },
+  {
+   "id": "F-014",
+   "criterion": "VD-HIER-2",
+   "also_violates": [],
+   "screen": "main",
+   "severity": 1,
+   "evidence": "Horizontal edges sit 2-3px off shared columns (37/40, 49/51, 315/317, 339/342), recurring on song_library \u2014 margins set per-widget instead of one layout constant.",
+   "screenshot": "screens/main.png",
+   "measurement": "alignment_near_misses: 4 pairs on main, 5 on song_library",
+   "recommendation": "Define a single page-margin constant and apply it to nav buttons, cards, and dial container."
+  },
+  {
+   "id": "F-015",
+   "criterion": "LAW-MILLER-1",
+   "also_violates": [],
+   "screen": "song_library",
+   "severity": 1,
+   "evidence": "With the sheet open, 16 interactive items are simultaneously active (limit 9) because background metronome controls stay live with no scrim.",
+   "screenshot": "screens/song_library.png",
+   "measurement": "oversized_groups: container items=16, limit=9",
+   "recommendation": "Scrim/disable background controls while the sheet is open."
+  }
+ ]
+}

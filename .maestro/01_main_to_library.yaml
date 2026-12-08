@@ -1,0 +1,10 @@
+appId: com.example.metronome_app
+name: Main screen to Song Library
+---
+- launchApp:
+    stopApp: true
+- assertVisible: "Metronome"
+- assertVisible: ".*120 beats per minute.*"
+- takeScreenshot: audit/2026-07-18-1455/screens/main
+- tapOn: "(?s).*Song Library.*"
+- takeScreenshot: audit/2026-07-18-1455/screens/song_library

@@ -53,3 +53,6 @@ app.*.map.json
 # Uncomment these lines if you want to ignore the files entirely:
 # android/app/google-services.json
 # ios/Runner/GoogleService-Info.plist
+/20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]-*.txt
+graphify-out/cache/
+macos/Flutter/ephemeral/

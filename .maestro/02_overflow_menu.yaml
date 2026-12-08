@@ -1,0 +1,11 @@
+appId: com.example.metronome_app
+name: Overflow menu opens and dismisses
+---
+- launchApp:
+    stopApp: true
+- assertVisible: "Metronome"
+- tapOn: "Show menu"
+- assertVisible: "Tone Settings"
+- takeScreenshot: audit/2026-07-18-1455/screens/overflow_menu
+- tapOn: "Dismiss menu"
+- assertVisible: ".*120 beats per minute.*"
